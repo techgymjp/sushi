@@ -98,5 +98,11 @@
   "again": "다시 하기",
   "copyLink": "링크 복사",
   "langLabel": "언어"
+ },
+ "lines": {
+  "california": [
+   "캘리포니아",
+   "롤"
+  ]
  }
 };

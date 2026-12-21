@@ -98,5 +98,11 @@
   "again": "Tekrar oyna",
   "copyLink": "Bağlantıyı kopyala",
   "langLabel": "Dil"
+ },
+ "lines": {
+  "hamachi": [
+   "Sarı-",
+   "kuyruk"
+  ]
  }
 };

@@ -98,5 +98,11 @@
   "again": "Jogar de novo",
   "copyLink": "Copiar link",
   "langLabel": "Idioma"
+ },
+ "lines": {
+  "uni": [
+   "Ouriço-",
+   "do-mar"
+  ]
  }
 };

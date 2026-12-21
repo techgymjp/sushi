@@ -98,5 +98,23 @@
   "again": "Nochmal spielen",
   "copyLink": "Link kopieren",
   "langLabel": "Sprache"
+ },
+ "lines": {
+  "kazunoko": [
+   "Herings-",
+   "rogen"
+  ],
+  "ikura": [
+   "Lachs-",
+   "kaviar"
+  ],
+  "miso": [
+   "Miso-",
+   "suppe"
+  ],
+  "hamachi": [
+   "Gelb-",
+   "schwanz"
+  ]
  }
 };
