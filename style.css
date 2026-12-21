@@ -120,3 +120,11 @@ body.app .overlay { padding-bottom: 66px; }
 .btn:disabled { opacity: .6; }
 .play-link { margin: 12px 0 0; font-size: 15px; font-weight: bold; }
 .play-link a { color: #a5462b; }
+/* 言語の切り替え */
+.lang label { display: inline-flex; align-items: center; gap: 6px; color: #7a5a40; }
+.lang select {
+  font: inherit; font-size: 14px; color: #3a2414; background: #fff;
+  border: 2px solid #d8c4a4; border-radius: 8px; padding: 3px 6px;
+}
+/* 右から左の言語（アラビア語） */
+[dir="rtl"] .howto-list { text-align: right; padding-left: 0; padding-right: 1.4em; }

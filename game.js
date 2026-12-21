@@ -6,50 +6,45 @@
   const GAME_TIME = 90;      // 秒
   const ANGRY_LIMIT = 5;     // 怒って帰った人数の上限
 
-  const EN = !!(window.SushiLang && window.SushiLang.isEn);
+  // 文言は lang/<言語>.js（15言語）から。足りない項目は英語で補う
+  const LANGS = window.SUSHI_LANGS || {};
+  const LANG = (window.SushiLang && LANGS[window.SushiLang.lang]) ? window.SushiLang.lang : 'en';
+  const D = Object.assign({}, LANGS.en, LANGS[LANG]);
+  D.html = Object.assign({}, (LANGS.en || {}).html, (LANGS[LANG] || {}).html);
+  D.sushi = Object.assign({}, (LANGS.en || {}).sushi, (LANGS[LANG] || {}).sushi);
+  const fmt = (str, o) => String(str).replace(/\{(\w+)\}/g, (m, k) => (o[k] !== undefined ? o[k] : ''));
+  const yen = p => fmt(D.yen, { p: Number(p).toLocaleString('en-US') });
   const SHARE_URL = 'https://techgym.jp/column/claude-code-game-sushi/';
-  const TX = EN ? {
-    full: 'Lane is full!', wrong: 'Oops, wrong one!', waste: 'Wasted −¥20', leave: "I'm leaving!", thanks: 'Thanks!',
-    combo: n => n + ' combo!', shout: 'Coming up!', yen: p => '¥' + p,
-    score: n => 'Sales ¥' + n.toLocaleString(), time: n => 'Time ' + n + 's', angry: '😠',
-    closed: 'Too many angry customers… Closed!', done: "That's a wrap for today!",
-    detail: (a, b, c, d) => `Served ${a} · Max combo ${b} · Angry ${c} · Wasted ${d}`,
-    rank: t => 'Title: ' + t, best: n => `Best: ¥${n.toLocaleString()}`,
-    shareText: (n, t, r) => `I made ¥${n.toLocaleString()} in sales${r ? ` (called back ${r} customer${r > 1 ? 's' : ''})` : ''} and earned the title "${t}" in Conveyor Sushi: Hei Omachi! 🍣 #HeiOmachi`,
-    copied: 'Copied to clipboard!', copyFail: 'Could not copy.', title: 'Play | Conveyor Sushi: Hei Omachi!',
-    bgm: on => 'Music: ' + (on ? 'ON' : 'OFF'),
-    reviveNote: n => `Watch an ad to call back the customer who just stormed out and keep the shop open. (${n} left)`,
-    reviveWatch: '▶ Watch an ad to call them back', reviveLoading: 'Loading ad…', reviveFail: "Couldn't load an ad.",
-    reviveSkip: s => `Close the shop (${s})`, revived: "I'm back!",
-    revives: n => ` · Called back ${n}`, shareDialog: 'Share your result',
-  } : {
-    full: 'レーンがいっぱい！', wrong: 'あっ、違った！', waste: '廃棄 −20円', leave: 'もう帰る！', thanks: 'ごちそうさま！',
-    combo: n => n + ' コンボ！', shout: 'へいお待ち！', yen: p => p + '円',
-    score: n => '売上 ' + n.toLocaleString() + '円', time: n => 'のこり ' + n + ' 秒', angry: '怒',
-    closed: 'お客さんが怒って閉店…', done: '本日の営業終了！',
-    detail: (a, b, c, d) => `提供 ${a} 皿 ／ 最大コンボ ${b} ／ 怒った客 ${c} 人 ／ 廃棄 ${d} 皿`,
-    rank: t => '称号：' + t, best: n => `自己ベスト ${n.toLocaleString()}円`,
-    shareText: (n, t, r) => `「回転寿司へいお待ち！」で売上${n.toLocaleString()}円${r ? `（呼び戻し${r}回）` : ''}！称号は「${t}」でした🍣 #へいお待ち`,
-    copied: 'コピーしました！', copyFail: 'コピーできませんでした', title: 'あそぶ｜回転寿司へいお待ち！',
-    bgm: on => 'BGM：' + (on ? 'ON' : 'OFF'),
-    reviveNote: n => `広告を見ると、怒って帰ったお客さんを呼び戻して営業を続けられます（あと${n}回）`,
-    reviveWatch: '▶ 広告を見て呼び戻す', reviveLoading: '広告を読み込み中…', reviveFail: '広告を読み込めませんでした',
-    reviveSkip: s => `閉店する（${s}）`, revived: '戻ってきた！',
-    revives: n => ` ／ 呼び戻し ${n} 回`, shareDialog: '結果をシェア',
+  const TX = {
+    full: D.full, wrong: D.wrong, waste: D.waste, leave: D.leave, thanks: D.thanks,
+    combo: n => fmt(D.combo, { n }), shout: D.shout, yen,
+    score: n => fmt(D.score, { y: yen(n) }), time: n => fmt(D.time, { n }), angry: D.angry,
+    closed: D.closed, done: D.done,
+    detail: (a, b, c, d) => fmt(D.detail, { a, b, c, d }),
+    rank: t => fmt(D.rank, { t }), best: n => fmt(D.best, { y: yen(n) }),
+    shareText: (n, t, r) => fmt(D.shareText, { y: yen(n), t, app: D.appName, r: r ? fmt(D.shareRevive, { n: r }) : '' }),
+    copied: D.copied, copyFail: D.copyFail, title: D.pageTitle,
+    bgm: on => (on ? D.bgmOn : D.bgmOff),
+    reviveNote: n => fmt(D.reviveNote, { n }), reviveWatch: D.reviveWatch, reviveLoading: D.reviveLoading,
+    reviveFail: D.reviveFail, reviveSkip: s => fmt(D.reviveSkip, { s }), revived: D.revived,
+    revives: n => fmt(D.revives, { n }), shareDialog: D.shareDialog, newrec: n => fmt(D.newrec, { n }),
   };
+  // ランキング（ranking.js）にも同じ言語の文言を渡す
+  window.SUSHI_TX = { rankTitles: D.rankTitles, rankHead: D.rankHead, rankEmpty: D.rankEmpty, anon: D.anon, yen };
+  if (D.dir === 'rtl') document.documentElement.dir = 'rtl';
 
   const SUSHI = [
-    { id: 'maguro',     name: EN ? 'Tuna' : 'マグロ',     price: 150, plate: '#c0392b', key: '1' },
-    { id: 'hamachi',    name: EN ? 'Yellowtail' : 'ハマチ',     price: 150, plate: '#2e86c1', key: '2' },
-    { id: 'salmon',     name: EN ? 'Salmon' : 'サーモン',   price: 120, plate: '#27ae60', key: '3' },
-    { id: 'ikura',      name: EN ? 'Salmon Roe' : 'いくら', lines: EN ? ['Salmon', 'Roe'] : null,     price: 250, plate: '#d4ac0d', key: '4' },
-    { id: 'uni',        name: EN ? 'Sea Urchin' : 'うに', lines: EN ? ['Sea', 'Urchin'] : null,       price: 300, plate: '#1c1c1c', key: '5' },
-    { id: 'kazunoko',   name: EN ? 'Herring Roe' : '数の子', lines: EN ? ['Herring', 'Roe'] : null,     price: 200, plate: '#e67e22', key: '6' },
-    { id: 'iwashi',     name: EN ? 'Sardine' : 'イワシ',     price: 120, plate: '#95a5a6', key: '7' },
-    { id: 'miso',       name: EN ? 'Miso Soup' : '味噌汁', lines: EN ? ['Miso', 'Soup'] : null,     price: 180, plate: '#8e44ad', key: '8' },
-    { id: 'california', name: EN ? 'California Roll' : 'カリフォルニアロール', lines: EN ? ['California', 'Roll'] : ['カリフォルニア', 'ロール'], price: 200, plate: '#e84393', key: '9' },
-    { id: 'anago',      name: EN ? 'Sea Eel' : '穴子',       price: 200, plate: '#6d4c41', key: '0' },
-  ];
+    { id: 'maguro',     price: 150, plate: '#c0392b', key: '1' },
+    { id: 'hamachi',    price: 150, plate: '#2e86c1', key: '2' },
+    { id: 'salmon',     price: 120, plate: '#27ae60', key: '3' },
+    { id: 'ikura',      price: 250, plate: '#d4ac0d', key: '4' },
+    { id: 'uni',        price: 300, plate: '#1c1c1c', key: '5' },
+    { id: 'kazunoko',   price: 200, plate: '#e67e22', key: '6' },
+    { id: 'iwashi',     price: 120, plate: '#95a5a6', key: '7' },
+    { id: 'miso',       price: 180, plate: '#8e44ad', key: '8' },
+    { id: 'california', price: 200, plate: '#e84393', key: '9' },
+    { id: 'anago',      price: 200, plate: '#6d4c41', key: '0' },
+  ].map(s => Object.assign(s, { name: D.sushi[s.id], lines: (D.lines || {})[s.id] || null }));
 
   // ===== レイアウト =====
   // 横長画面（PC）用と、縦長画面（スマホ）用の2種類。縦長では全体を細長くして各要素を大きく表示する
@@ -729,10 +724,12 @@
     if (chefShout > 0) {
       const a = Math.min(1, chefShout * 3);
       ctx.save(); ctx.globalAlpha = a;
-      rrect(x + 26, y - 58, 130, 36, 12); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#a5462b'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.font = 'bold 20px sans-serif';
+      const bw = Math.min(W - x - 36, Math.max(130, ctx.measureText(TX.shout).width + 30));
+      rrect(x + 26, y - 58, bw, 36, 12); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#a5462b'; ctx.lineWidth = 3; ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x + 34, y - 26); ctx.lineTo(x + 22, y - 14); ctx.lineTo(x + 50, y - 24); ctx.fillStyle = '#fff'; ctx.fill();
-      ctx.fillStyle = '#c0392b'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(TX.shout, x + 91, y - 40);
+      ctx.fillStyle = '#c0392b'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      fitText(TX.shout, x + 26 + bw / 2, y - 40, bw - 16, 20);
       ctx.restore();
     }
   }
@@ -940,11 +937,8 @@
       const cx = b.x + b.w / 2, cy = b.y + press;
       drawPlate(b.sushi, cx, cy + BTN.plateY, BTN.plate);
       ctx.fillStyle = '#3a2414'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      // 長い名前は縦長レイアウトでは2行に
-      const lines = PORTRAIT && b.sushi.lines ? b.sushi.lines : [b.sushi.name];
-      let fs = lines.length > 1 ? BTN.font - 4 : BTN.font;
-      const widest = Math.max(...lines.map(t => t.length)) === lines[0].length ? lines[0] : lines[1];
-      do { ctx.font = `bold ${fs}px sans-serif`; fs--; } while (ctx.measureText(widest).width > b.w - 10 && fs > 9);
+      const { lines, fs } = nameLayout(b);
+      ctx.font = `bold ${fs}px sans-serif`;
       lines.forEach((t, k) => ctx.fillText(t, cx, cy + BTN.nameY + (k - (lines.length - 1) / 2) * (fs + 2)));
       ctx.fillStyle = '#a5462b'; ctx.font = `bold ${BTN.priceFont}px sans-serif`;
       ctx.fillText(TX.yen(b.sushi.price), cx, cy + BTN.priceY);
@@ -957,16 +951,44 @@
     }
   }
 
+  // ボタンに入る大きさと行の分け方を決める（言語ごとに名前の長さが違うため）
+  const nameCache = {};
+  function nameLayout(b) {
+    const key = b.sushi.id + (PORTRAIT ? 'p' : 'l');
+    if (nameCache[key]) return nameCache[key];
+    const maxW = b.w - 10, name = b.sushi.name;
+    const width = (t, f) => { ctx.font = `bold ${f}px sans-serif`; return ctx.measureText(t).width; };
+    const fitSize = (ls, f0) => { let f = f0; while (f > 9 && Math.max(...ls.map(t => width(t, f))) > maxW) f--; return f; };
+    let best = { lines: [name], fs: fitSize([name], BTN.font) };
+    const cands = [];
+    if (PORTRAIT && b.sushi.lines) cands.push(b.sushi.lines);
+    // 空白で 2 行に分ける（いちばん釣り合う位置）
+    const words = name.split(' ');
+    for (let i = 1; i < words.length; i++) cands.push([words.slice(0, i).join(' '), words.slice(i).join(' ')]);
+    for (const ls of cands) {
+      const f = fitSize(ls, BTN.font - 3);
+      if (f > best.fs + 1) best = { lines: ls, fs: f };
+    }
+    return (nameCache[key] = best);
+  }
+  // 横幅に収まるようにフォントを小さくして書く
+  function fitText(text, x, y, maxW, size) {
+    let f = size;
+    do { ctx.font = `bold ${f}px sans-serif`; f--; } while (ctx.measureText(text).width > maxW && f > 10);
+    ctx.fillText(text, x, y);
+  }
+
   function drawHUD() {
     ctx.save();
     const fs = PORTRAIT ? 19 : 22, gap = PORTRAIT ? 19 : 26, cr = PORTRAIT ? 8 : 10;
     ctx.textBaseline = 'middle'; ctx.font = `bold ${fs}px sans-serif`;
     ctx.fillStyle = '#fff'; ctx.textAlign = 'left';
-    ctx.fillText(TX.score(score), PORTRAIT ? 12 : 20, 23);
+    fitText(TX.score(score), PORTRAIT ? 12 : 20, 23, PORTRAIT ? 178 : 300, fs);
     ctx.textAlign = 'center';
     const left = Math.max(0, GAME_TIME - elapsed);
     ctx.fillStyle = left < 10 ? '#ffd166' : '#fff';
-    ctx.fillText(TX.time(Math.ceil(left)), PORTRAIT ? 254 : W / 2, 23);
+    fitText(TX.time(Math.ceil(left)), PORTRAIT ? 254 : W / 2, 23, PORTRAIT ? 136 : 240, fs);
+    ctx.font = `bold ${fs}px sans-serif`;
     ctx.textAlign = 'right'; ctx.fillStyle = '#fff';
     ctx.fillText(TX.angry, W - 20 - ANGRY_LIMIT * gap - 2, 23);
     for (let i = 0; i < ANGRY_LIMIT; i++) {
@@ -1086,14 +1108,19 @@
     BGM.stop();
     BGM.jingle(!closed);
     document.getElementById('resultTitle').textContent = closed ? TX.closed : TX.done;
-    document.getElementById('resultScore').textContent = score.toLocaleString();
+    // 金額だけ大きく見せる
+    const line = $('resultScoreLine');
+    line.textContent = '';
+    const parts = fmt(D.score, { y: '\u0000' }).split('\u0000');
+    const big = document.createElement('span'); big.textContent = yen(score);
+    line.append(parts[0], big, parts[1] || '');
     document.getElementById('resultDetail').textContent = TX.detail(served, maxCombo, angryCount, wasted) + (revives ? TX.revives(revives) : '');
     document.getElementById('resultRank').textContent = TX.rank(Ranking.title(score));
     shareMsg.textContent = '';
     // ランキング
     const place = Ranking.placeOf(score);
     if (place) {
-      entryPlace.textContent = place;
+      $('newrec').textContent = TX.newrec(place);
       nameInput.value = Ranking.lastName();
       entryEl.classList.remove('hidden');
       rankBox.textContent = '';
@@ -1106,7 +1133,6 @@
   }
   const Ranking = window.SushiRanking;
   const entryEl = document.getElementById('entry');
-  const entryPlace = document.getElementById('entryPlace');
   const nameInput = document.getElementById('nameInput');
   const rankBox = document.getElementById('rankBox');
   entryEl.addEventListener('submit', e => {
@@ -1150,14 +1176,26 @@
   });
 
   // ===== HTML の英語化 =====
-  if (EN) {
-    document.title = TX.title;
-    document.querySelectorAll('[data-en]').forEach(el => { el.innerHTML = el.dataset.en; });
-    document.querySelectorAll('[data-en-placeholder]').forEach(el => { el.placeholder = el.dataset.enPlaceholder; });
-    document.querySelectorAll('[data-en-href]').forEach(el => { el.href = el.dataset.enHref; });
-  }
+  document.title = TX.title;
+  document.querySelectorAll('[data-i18n]').forEach(el => { if (D.html[el.dataset.i18n] !== undefined) el.innerHTML = D.html[el.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { if (D.html[el.dataset.i18nPh]) el.placeholder = D.html[el.dataset.i18nPh]; });
+  // サイトのページとプライバシーポリシーは日本語・英語だけなので、日本語以外は英語版へ
+  if (LANG !== 'ja') document.querySelectorAll('[data-en-href]').forEach(el => { el.href = el.dataset.enHref; });
+  // 言語の切り替え（タイトル画面）
+  const langSel = document.getElementById('langSel');
+  (window.SushiLang ? window.SushiLang.SUPPORTED : ['ja', 'en']).forEach(code => {
+    if (!LANGS[code]) return;
+    const o = document.createElement('option');
+    o.value = code; o.textContent = LANGS[code].name;
+    if (code === LANG) o.selected = true;
+    langSel.appendChild(o);
+  });
+  langSel.addEventListener('change', () => {
+    if (window.SushiLang) window.SushiLang.save(langSel.value);
+    const u = new URL(location.href); u.searchParams.set('lang', langSel.value); location.href = u.href;
+  });
   // 共有メニューが使えない環境では「リンクをコピー」に
-  if (!navigator.share) moreBtn.textContent = EN ? 'Copy link' : 'リンクをコピー';
+  if (!navigator.share) moreBtn.textContent = D.html.copyLink;
   // ===== 音（広告の表示中や一時停止中は止める） =====
   window.Sound = {
     suspend() { if (actx) actx.suspend(); },

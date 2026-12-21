@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- この言語の端末で、ホーム画面に出るアプリ名 -->
+    <string name="app_name">Đầu bếp Sushi</string>
+    <string name="title_activity_main">Đầu bếp Sushi</string>
+</resources>

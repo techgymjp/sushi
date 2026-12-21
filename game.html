@@ -14,24 +14,24 @@
   <!-- タイトル -->
   <div id="title" class="overlay">
     <div class="panel">
-      <h1 data-en="Conveyor Sushi<br><span>Hei Omachi!</span>">回転寿司<br><span>へいお待ち！</span></h1>
-      <p class="lead" data-en="Check the sushi above each customer's head,<br>then tap the button below — &quot;Coming up!&quot;">お客さんの頭の上の寿司を見て、<br>下のボタンで「へいお待ち！」</p>
-      <p class="keys" data-en="Keyboard: 1–5 top row / 6–9, 0 bottom row / P pause">キーボード：1〜5 上段 ／ 6〜9・0 下段 ／ P 一時停止</p>
+      <h1 data-i18n="h1">回転寿司<br><span>へいお待ち！</span></h1>
+      <p class="lead" data-i18n="lead">お客さんの頭の上の寿司を見て、<br>下のボタンで「へいお待ち！」</p>
+      <p class="keys" data-i18n="keys">キーボード：1〜5 上段 ／ 6〜9・0 下段 ／ P 一時停止</p>
       <p class="best" id="bestScore"></p>
-      <button id="startBtn" class="btn" data-en="Open the shop!">開店する</button>
+      <button id="startBtn" class="btn" data-i18n="start">開店する</button>
       <div class="menu-row app-only">
-        <button id="howtoBtn" class="btn sub" type="button" data-en="How to play">あそびかた</button>
-        <button id="rankBtn" class="btn sub" type="button" data-en="Ranking">ランキング</button>
+        <button id="howtoBtn" class="btn sub" type="button" data-i18n="howtoBtn">あそびかた</button>
+        <button id="rankBtn" class="btn sub" type="button" data-i18n="rankBtn">ランキング</button>
       </div>
-      <p class="links web-only"><a href="ranking.html" data-en="Ranking" data-en-href="en/ranking.html">ランキング</a> ／ <a href="howto.html" data-en="How to play" data-en-href="en/howto.html">遊び方</a> ／ <a href="index.html" data-en="Home" data-en-href="en/">トップへ</a></p>
+      <p class="links web-only"><a href="ranking.html" data-i18n="linkRanking" data-en-href="en/ranking.html">ランキング</a> ／ <a href="howto.html" data-i18n="linkHowto" data-en-href="en/howto.html">遊び方</a> ／ <a href="index.html" data-i18n="linkHome" data-en-href="en/">トップへ</a></p>
       <!-- web-only -->
-      <p class="play-link web-only"><a href="https://play.google.com/store/apps/details?id=jp.techgym.sushi" target="_blank" rel="noopener" data-en="▶ Get the Android app on Google Play">▶ Android アプリ版を Google Play で入手</a></p>
+      <p class="play-link web-only"><a href="https://play.google.com/store/apps/details?id=jp.techgym.sushi" target="_blank" rel="noopener" data-i18n="play">▶ Android アプリ版を Google Play で入手</a></p>
       <!-- /web-only -->
-      <p class="lang"><a href="?lang=en" data-en="日本語" data-en-href="?lang=ja">English</a></p>
+      <p class="lang"><label><span data-i18n="langLabel">言語</span> <select id="langSel"></select></label></p>
       <p class="legal app-only">
         <span id="buildInfo"></span>
-        <a href="https://techgym.jp/privacy-policy/" data-en-href="https://techgym.jp/privacy-policy-en/" target="_blank" rel="noopener" data-en="Privacy policy">プライバシーポリシー</a>
-        <span id="adPrivacy" hidden>｜<a href="#" id="adPrivacyLink" data-en="Ad settings">広告の設定</a></span>
+        <a href="https://techgym.jp/privacy-policy/" data-en-href="https://techgym.jp/privacy-policy-en/" target="_blank" rel="noopener" data-i18n="privacy">プライバシーポリシー</a>
+        <span id="adPrivacy" hidden>｜<a href="#" id="adPrivacyLink" data-i18n="adSettings">広告の設定</a></span>
       </p>
     </div>
   </div>
@@ -39,45 +39,45 @@
   <!-- あそびかた（アプリ） -->
   <div id="howtoView" class="overlay hidden">
     <div class="panel howto-panel">
-      <h2 data-en="How to play">あそびかた</h2>
+      <h2 data-i18n="howtoTitle">あそびかた</h2>
       <ol class="howto-list">
-        <li data-en="The sushi each customer wants appears in the <b>bubble above their head</b>. The bar shows how long they'll wait.">お客さんの<b>頭の上の吹き出し</b>に、食べたい寿司が出ます。バーは待ってくれる時間です。</li>
-        <li data-en="Tap a <b>sushi button</b> and the plate goes onto the belt right in front of a customer who wants it.">下の<b>ネタのボタン</b>を押すと、その寿司を食べたいお客さんの前のレーンに皿が置かれます。</li>
-        <li data-en="If a plate is already in front of them, yours goes into the <b>next empty spot behind it</b>.">目の前に皿があるときは、その<b>後ろの空いているところ</b>に置かれます。</li>
-        <li data-en="Customers only take <b>the plate passing right in front of them</b>.">お客さんが取れるのは<b>目の前に流れてきた皿だけ</b>です。</li>
-        <li data-en="Wrong plates keep going around. After 2 laps they're thrown away (−¥20).">間違えた皿はそのまま回り続け、2周すると廃棄（−20円）。</li>
-        <li data-en="Keep customers waiting too long and they leave angry. <b>5 angry customers and the shop closes!</b>">待たせすぎると怒って帰ります。<b>5人怒らせたら閉店！</b></li>
+        <li data-i18n="howto1">お客さんの<b>頭の上の吹き出し</b>に、食べたい寿司が出ます。バーは待ってくれる時間です。</li>
+        <li data-i18n="howto2">下の<b>ネタのボタン</b>を押すと、その寿司を食べたいお客さんの前のレーンに皿が置かれます。</li>
+        <li data-i18n="howto3">目の前に皿があるときは、その<b>後ろの空いているところ</b>に置かれます。</li>
+        <li data-i18n="howto4">お客さんが取れるのは<b>目の前に流れてきた皿だけ</b>です。</li>
+        <li data-i18n="howto5">間違えた皿はそのまま回り続け、2周すると廃棄（−20円）。</li>
+        <li data-i18n="howto6">待たせすぎると怒って帰ります。<b>5人怒らせたら閉店！</b></li>
       </ol>
-      <p class="howto-note" data-en="Fast service earns a bonus, and serving in a row builds a combo. Make as many sales as you can in 90 seconds!">早く出すとボーナス、続けて出すとコンボで売上アップ。90秒でたくさん売り上げよう！</p>
-      <button id="howtoPlay" class="btn" type="button" data-en="Open the shop!">開店する</button>
-      <p><button id="howtoBack" class="btn sub small" type="button" data-en="Back to top">トップに戻る</button></p>
+      <p class="howto-note" data-i18n="howtoNote">早く出すとボーナス、続けて出すとコンボで売上アップ。90秒でたくさん売り上げよう！</p>
+      <button id="howtoPlay" class="btn" type="button" data-i18n="start">開店する</button>
+      <p><button id="howtoBack" class="btn sub small" type="button" data-i18n="back">トップに戻る</button></p>
     </div>
   </div>
 
   <!-- ランキング（アプリ） -->
   <div id="rankView" class="overlay hidden">
     <div class="panel">
-      <h2 data-en="Ranking">ランキング</h2>
+      <h2 data-i18n="rankTitle">ランキング</h2>
       <div id="rankViewBox" class="rank-box"></div>
-      <p class="rank-note" data-en="Saved on this device.">記録はこの端末に保存されます。</p>
-      <button id="rankBack" class="btn sub small" type="button" data-en="Back">もどる</button>
+      <p class="rank-note" data-i18n="rankNote">記録はこの端末に保存されます。</p>
+      <button id="rankBack" class="btn sub small" type="button" data-i18n="rankBack">もどる</button>
     </div>
   </div>
 
   <!-- 一時停止 -->
   <div id="pause" class="overlay hidden">
     <div class="panel">
-      <h2 data-en="Paused">一時停止</h2>
-      <button id="resumeBtn" class="btn" type="button" data-en="Resume">再開する</button>
+      <h2 data-i18n="pauseTitle">一時停止</h2>
+      <button id="resumeBtn" class="btn" type="button" data-i18n="resume">再開する</button>
       <p><button id="bgmBtn" class="btn sub small" type="button"></button></p>
-      <p><button id="pauseTop" class="btn sub small" type="button" data-en="Back to top">トップに戻る</button></p>
+      <p><button id="pauseTop" class="btn sub small" type="button" data-i18n="back">トップに戻る</button></p>
     </div>
   </div>
 
   <!-- 怒って帰ったお客さんを呼び戻す（アプリのリワード広告） -->
   <div id="revive" class="overlay hidden">
     <div class="panel">
-      <h2 data-en="Closing time?">閉店…？</h2>
+      <h2 data-i18n="reviveTitle">閉店…？</h2>
       <p class="revive-note" id="reviveNote"></p>
       <button id="reviveWatch" class="btn" type="button"></button>
       <p><button id="reviveSkip" class="btn sub small" type="button"></button></p>
@@ -88,35 +88,50 @@
   <div id="result" class="overlay hidden">
     <div class="panel">
       <h2 id="resultTitle">閉店！</h2>
-      <p class="score"><span data-en="Sales ¥">売上 </span><span id="resultScore">0</span><span data-en="">円</span></p>
+      <p class="score" id="resultScoreLine"></p>
       <p id="resultDetail"></p>
       <p class="rank" id="resultRank"></p>
       <form id="entry" class="entry hidden">
-        <p class="newrec"><span data-en="You ranked #">ランクイン！ </span><span id="entryPlace"></span><span data-en="!">位</span></p>
+        <p class="newrec" id="newrec"></p>
         <div class="entry-row">
-          <input id="nameInput" maxlength="10" placeholder="なまえ（10文字まで）" data-en-placeholder="Your name (max 10)" autocomplete="nickname" enterkeyhint="done">
-          <button type="submit" class="btn small" data-en="Save">登録</button>
+          <input id="nameInput" maxlength="10" placeholder="なまえ（10文字まで）" data-i18n-ph="namePh" autocomplete="nickname" enterkeyhint="done">
+          <button type="submit" class="btn small" data-i18n="save">登録</button>
         </div>
       </form>
       <div id="rankBox" class="rank-box"></div>
       <div class="share">
-        <p class="share-label" data-en="Share your result">結果をシェア</p>
+        <p class="share-label" data-i18n="shareLabel">結果をシェア</p>
         <div class="share-row web-only">
-          <button type="button" id="shareX" class="share-btn x" aria-label="X">𝕏 <span data-en="Post">ポスト</span></button>
+          <button type="button" id="shareX" class="share-btn x" aria-label="X">𝕏 <span data-i18n="post">ポスト</span></button>
           <button type="button" id="shareLine" class="share-btn line">LINE</button>
-          <button type="button" id="shareMore" class="share-btn more" data-en="More">その他</button>
+          <button type="button" id="shareMore" class="share-btn more" data-i18n="more">その他</button>
         </div>
         <div class="share-row app-only">
-          <button type="button" id="shareApp" class="share-btn x" data-en="📤 Share">📤 シェアする</button>
+          <button type="button" id="shareApp" class="share-btn x" data-i18n="shareApp">📤 シェアする</button>
         </div>
         <p id="shareMsg" class="share-msg" aria-live="polite"></p>
       </div>
-      <button id="retryBtn" class="btn" data-en="Play again">もう一度</button>
-      <p class="app-only"><button id="resultTop" class="btn sub small" type="button" data-en="Back to top">トップに戻る</button></p>
-      <p class="links web-only"><a href="ranking.html" data-en="Ranking" data-en-href="en/ranking.html">ランキング</a> ／ <a href="howto.html" data-en="How to play" data-en-href="en/howto.html">遊び方</a> ／ <a href="index.html" data-en="Home" data-en-href="en/">トップへ</a></p>
+      <button id="retryBtn" class="btn" data-i18n="again">もう一度</button>
+      <p class="app-only"><button id="resultTop" class="btn sub small" type="button" data-i18n="back">トップに戻る</button></p>
+      <p class="links web-only"><a href="ranking.html" data-i18n="linkRanking" data-en-href="en/ranking.html">ランキング</a> ／ <a href="howto.html" data-i18n="linkHowto" data-en-href="en/howto.html">遊び方</a> ／ <a href="index.html" data-i18n="linkHome" data-en-href="en/">トップへ</a></p>
     </div>
   </div>
 </div>
+<script src="lang/ja.js"></script>
+<script src="lang/en.js"></script>
+<script src="lang/es.js"></script>
+<script src="lang/pt.js"></script>
+<script src="lang/de.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/it.js"></script>
+<script src="lang/ko.js"></script>
+<script src="lang/zh-TW.js"></script>
+<script src="lang/id.js"></script>
+<script src="lang/ru.js"></script>
+<script src="lang/vi.js"></script>
+<script src="lang/tr.js"></script>
+<script src="lang/th.js"></script>
+<script src="lang/ar.js"></script>
 <script src="i18n.js"></script>
 <script src="build-info.js"></script>
 <script src="ads-config.js"></script>

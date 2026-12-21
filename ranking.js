@@ -5,7 +5,9 @@ window.SushiRanking = (() => {
   const NAME_KEY = 'sushi-name';
   const MAX = 10;
   const EN = !!(window.SushiLang && window.SushiLang.isEn);
-  const yen = n => EN ? '¥' + n.toLocaleString() : n.toLocaleString() + '円';
+  // ゲームの画面では game.js が渡す文言（15言語）を使う。サイトのページでは日本語・英語
+  const T = () => window.SUSHI_TX || null;
+  const yen = n => (T() ? T().yen(n) : EN ? '¥' + n.toLocaleString() : n.toLocaleString() + '円');
 
   function load() {
     try {
@@ -29,7 +31,7 @@ window.SushiRanking = (() => {
   function add(rec) {
     const entry = {
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      name: (rec.name || '').trim().slice(0, 10) || (EN ? 'Anonymous Chef' : '名無しの板前'),
+      name: (rec.name || '').trim().slice(0, 10) || (T() ? T().anon : EN ? 'Anonymous Chef' : '名無しの板前'),
       score: rec.score, served: rec.served || 0, combo: rec.combo || 0, date: Date.now(),
     };
     const list = sort([...load(), entry]).slice(0, MAX);
@@ -45,7 +47,7 @@ window.SushiRanking = (() => {
   function clear() { try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } }
 
   function title(score) {
-    const t = EN
+    const t = T() ? T().rankTitles : EN
       ? ['Legendary Master', 'Master Chef', 'Sushi Chef', 'Skilled Cook', 'Apprentice']
       : ['伝説の大将', '大将', '板前', '一人前', '見習い'];
     return score >= 15000 ? t[0] : score >= 10000 ? t[1] : score >= 6000 ? t[2] : score >= 2500 ? t[3] : t[4];
@@ -63,13 +65,13 @@ window.SushiRanking = (() => {
     if (!list.length) {
       const p = document.createElement('p');
       p.className = 'rank-empty';
-      p.textContent = EN ? 'No records yet. Be the first master chef!' : 'まだ記録がありません。最初の大将になろう！';
+      p.textContent = T() ? T().rankEmpty : EN ? 'No records yet. Be the first master chef!' : 'まだ記録がありません。最初の大将になろう！';
       container.appendChild(p);
       return;
     }
     const table = document.createElement('table');
     table.className = 'ranking' + (full ? ' full' : '');
-    const head = EN
+    const head = (T() && !full) ? T().rankHead : EN
       ? (full ? ['Rank', 'Name', 'Sales', 'Served', 'Max combo', 'Title', 'Date'] : ['Rank', 'Name', 'Sales'])
       : (full ? ['順位', 'なまえ', '売上', '提供', '最大コンボ', '称号', '日付'] : ['順位', 'なまえ', '売上']);
     const thead = table.createTHead().insertRow();

@@ -9,6 +9,7 @@ on:
       - 'ranking.js'
       - 'i18n.js'
       - 'ads.js'
+      - 'lang/**'
       - 'android/**'
       - 'scripts/**'
       - 'package.json'
