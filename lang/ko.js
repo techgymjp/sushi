@@ -20,7 +20,7 @@
  "revives": " · 다시 부름 {n}회",
  "rank": "칭호: {t}",
  "best": "내 기록 {y}",
- "shareText": "「{app}」에서 매출 {y}{r}! 칭호는 「{t}」 🍣 #HeiOmachi",
+ "shareText": "「{app}」에서 매출 {y}{r}! 칭호는 「{t}」 🍣 #HeiOmachi #techgym",
  "shareRevive": " (다시 부름 {n}회)",
  "copied": "복사했어요!",
  "copyFail": "복사하지 못했어요",

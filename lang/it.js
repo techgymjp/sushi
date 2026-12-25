@@ -20,7 +20,7 @@
  "revives": " · Richiamati {n}",
  "rank": "Titolo: {t}",
  "best": "Record: {y}",
- "shareText": "Ho fatto {y} di vendite{r} e ottenuto il titolo \"{t}\" in {app} 🍣 #HeiOmachi",
+ "shareText": "Ho fatto {y} di vendite{r} e ottenuto il titolo \"{t}\" in {app} 🍣 #HeiOmachi #techgym",
  "shareRevive": " (richiamati {n})",
  "copied": "Copiato!",
  "copyFail": "Impossibile copiare.",

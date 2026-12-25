@@ -20,7 +20,7 @@
  "revives": " · Called back {n}",
  "rank": "Title: {t}",
  "best": "Best: {y}",
- "shareText": "I made {y} in sales{r} and earned the title \"{t}\" in {app} 🍣 #HeiOmachi",
+ "shareText": "I made {y} in sales{r} and earned the title \"{t}\" in {app} 🍣 #HeiOmachi #techgym",
  "shareRevive": " (called back {n})",
  "copied": "Copied to clipboard!",
  "copyFail": "Could not copy.",

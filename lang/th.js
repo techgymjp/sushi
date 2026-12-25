@@ -20,7 +20,7 @@
  "revives": " · เรียกกลับ {n}",
  "rank": "ฉายา: {t}",
  "best": "สถิติ: {y}",
- "shareText": "ฉันทำยอดขายได้ {y}{r} และได้ฉายา \"{t}\" ในเกม {app} 🍣 #HeiOmachi",
+ "shareText": "ฉันทำยอดขายได้ {y}{r} และได้ฉายา \"{t}\" ในเกม {app} 🍣 #HeiOmachi #techgym",
  "shareRevive": " (เรียกลูกค้ากลับ {n} ครั้ง)",
  "copied": "คัดลอกแล้ว!",
  "copyFail": "คัดลอกไม่ได้",

@@ -20,7 +20,7 @@
  "revives": " · Dipanggil kembali {n}",
  "rank": "Gelar: {t}",
  "best": "Rekor: {y}",
- "shareText": "Aku meraih penjualan {y}{r} dan gelar \"{t}\" di {app} 🍣 #HeiOmachi",
+ "shareText": "Aku meraih penjualan {y}{r} dan gelar \"{t}\" di {app} 🍣 #HeiOmachi #techgym",
  "shareRevive": " (memanggil kembali {n} kali)",
  "copied": "Tersalin!",
  "copyFail": "Gagal menyalin.",

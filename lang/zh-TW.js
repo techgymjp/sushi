@@ -20,7 +20,7 @@
  "revives": " · 叫回 {n} 次",
  "rank": "稱號：{t}",
  "best": "個人紀錄 {y}",
- "shareText": "我在「{app}」創下營業額 {y}{r}！稱號是「{t}」🍣 #HeiOmachi",
+ "shareText": "我在「{app}」創下營業額 {y}{r}！稱號是「{t}」🍣 #HeiOmachi #techgym",
  "shareRevive": "（叫回 {n} 次）",
  "copied": "已複製！",
  "copyFail": "無法複製",

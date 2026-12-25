@@ -20,7 +20,7 @@
  "revives": " · Geri çağrılan {n}",
  "rank": "Unvan: {t}",
  "best": "Rekor: {y}",
- "shareText": "{app} oyununda {y} satış yaptım{r} ve \"{t}\" unvanını kazandım 🍣 #HeiOmachi",
+ "shareText": "{app} oyununda {y} satış yaptım{r} ve \"{t}\" unvanını kazandım 🍣 #HeiOmachi #techgym",
  "shareRevive": " ({n} kez müşteri geri çağırdım)",
  "copied": "Kopyalandı!",
  "copyFail": "Kopyalanamadı.",

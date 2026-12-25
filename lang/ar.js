@@ -20,7 +20,7 @@
  "revives": " · أُعيد {n}",
  "rank": "اللقب: {t}",
  "best": "رقمك القياسي: {y}",
- "shareText": "حققت مبيعات {y}{r} وحصلت على لقب \"{t}\" في {app} 🍣 #HeiOmachi",
+ "shareText": "حققت مبيعات {y}{r} وحصلت على لقب \"{t}\" في {app} 🍣 #HeiOmachi #techgym",
  "shareRevive": " (أعدت زبائن {n} مرات)",
  "copied": "تم النسخ!",
  "copyFail": "تعذّر النسخ.",

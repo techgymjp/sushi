@@ -20,7 +20,7 @@
  "revives": " ／ 呼び戻し {n} 回",
  "rank": "称号：{t}",
  "best": "自己ベスト {y}",
- "shareText": "「{app}」で売上{y}{r}！称号は「{t}」でした🍣 #へいお待ち",
+ "shareText": "「{app}」で売上{y}{r}！称号は「{t}」でした🍣 #へいお待ち #techgym",
  "shareRevive": "（呼び戻し{n}回）",
  "copied": "コピーしました！",
  "copyFail": "コピーできませんでした",

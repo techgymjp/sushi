@@ -20,7 +20,7 @@
  "revives": " · Zurückgeholt {n}",
  "rank": "Titel: {t}",
  "best": "Rekord: {y}",
- "shareText": "Ich habe {y} Umsatz gemacht{r} und den Titel „{t}“ in {app} erreicht 🍣 #HeiOmachi",
+ "shareText": "Ich habe {y} Umsatz gemacht{r} und den Titel „{t}“ in {app} erreicht 🍣 #HeiOmachi #techgym",
  "shareRevive": " ({n}× Gäste zurückgeholt)",
  "copied": "Kopiert!",
  "copyFail": "Kopieren nicht möglich.",

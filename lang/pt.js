@@ -20,7 +20,7 @@
  "revives": " · Chamados de volta {n}",
  "rank": "Título: {t}",
  "best": "Recorde: {y}",
- "shareText": "Vendi {y}{r} e ganhei o título \"{t}\" em {app} 🍣 #HeiOmachi",
+ "shareText": "Vendi {y}{r} e ganhei o título \"{t}\" em {app} 🍣 #HeiOmachi #techgym",
  "shareRevive": " (chamei de volta {n} vezes)",
  "copied": "Copiado!",
  "copyFail": "Não foi possível copiar.",

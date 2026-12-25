@@ -20,7 +20,7 @@
  "revives": " · Gọi lại {n}",
  "rank": "Danh hiệu: {t}",
  "best": "Kỷ lục: {y}",
- "shareText": "Mình đạt doanh thu {y}{r} và danh hiệu \"{t}\" trong {app} 🍣 #HeiOmachi",
+ "shareText": "Mình đạt doanh thu {y}{r} và danh hiệu \"{t}\" trong {app} 🍣 #HeiOmachi #techgym",
  "shareRevive": " (gọi khách quay lại {n} lần)",
  "copied": "Đã sao chép!",
  "copyFail": "Không sao chép được.",

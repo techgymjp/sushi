@@ -14,7 +14,8 @@
   D.sushi = Object.assign({}, (LANGS.en || {}).sushi, (LANGS[LANG] || {}).sushi);
   const fmt = (str, o) => String(str).replace(/\{(\w+)\}/g, (m, k) => (o[k] !== undefined ? o[k] : ''));
   const yen = p => fmt(D.yen, { p: Number(p).toLocaleString('en-US') });
-  const SHARE_URL = 'https://techgym.jp/column/claude-code-game-sushi/';
+  // シェアで共有する URL：Web 版のゲーム（GitHub Pages）。日本語以外の端末で開くと英語のページへ案内される
+  const SHARE_URL = 'https://techgymjp.github.io/sushi/';
   const TX = {
     full: D.full, wrong: D.wrong, waste: D.waste, leave: D.leave, thanks: D.thanks,
     combo: n => fmt(D.combo, { n }), shout: D.shout, yen,

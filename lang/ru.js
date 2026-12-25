@@ -20,7 +20,7 @@
  "revives": " · Возвращено {n}",
  "rank": "Звание: {t}",
  "best": "Рекорд: {y}",
- "shareText": "Моя выручка — {y}{r}, звание «{t}» в игре «{app}» 🍣 #HeiOmachi",
+ "shareText": "Моя выручка — {y}{r}, звание «{t}» в игре «{app}» 🍣 #HeiOmachi #techgym",
  "shareRevive": " (вернул гостей: {n})",
  "copied": "Скопировано!",
  "copyFail": "Не удалось скопировать.",
